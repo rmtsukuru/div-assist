@@ -49,6 +49,22 @@ byte draw_tarot() {
     return rand() % DECK_COUNT;
 }
 
+byte draw_tarot_no_duplicates(byte* removed_cards, byte len) {
+    int done = 0;
+    byte card;
+    do {
+        done = 1;
+        card = rand() % DECK_COUNT;
+        for (int i = 0; i < len; i++) {
+            if (removed_cards[i] == card) {
+                done = 0;
+                break;
+            }
+        }
+    } while (!done);
+    return card;
+}
+
 void get_tarot_description(byte card, char* description) {
     if (card < MAJOR_COUNT) {
         strcpy(description, MAJOR_TEXT[card]);
@@ -144,10 +160,12 @@ int main(int argc, char** argv) {
             if (argc > 2) {
                 n = atoi(argv[2]);
             }
-            for (int i = 1; i <= n; i++) {
+            byte prev_cards[n];
+            for (byte i = 1; i <= n; i++) {
                 printf("Card %d:\n", i);
-                byte card = draw_tarot();
+                byte card = draw_tarot_no_duplicates(prev_cards, i - 1);
                 print_card(card);
+                prev_cards[i - 1] = card;
             }
         }else {
             fprintf(stderr, "Unknown argument %s\n", argv[1]);
