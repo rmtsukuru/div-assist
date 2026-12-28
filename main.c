@@ -192,7 +192,7 @@ void load_hexagrams() {
 
     // Real code starts here
     int i = 0;
-    for (unsigned char counter = 0x80; counter < 0xC0; counter++) {
+    for (char counter = 0x80; counter < 0xC0; counter++) {
         hexagrams[i][0] = 0xE4;
         hexagrams[i][1] = 0xB7;
         hexagrams[i][2] = counter;
