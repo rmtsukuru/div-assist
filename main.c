@@ -163,7 +163,11 @@ void print_trigrams() {
     printf("\n");
 }
 
-void print_hexagrams() {
+char hexagrams[64][4];
+
+void load_hexagrams() {
+    // Homework (for nerds)
+    // These variabels are no longer used
     // TODO refactor this into something more clean and tidy
     int raw_hexagram_c = 0x4DC0;
     // Binary: 0100 1101 1100 0000
@@ -186,36 +190,24 @@ void print_hexagrams() {
     // UTF-8: 1110 0100 1011 0111 1011 0000
     char hexagram_f[4] = {0xE4, 0xB7, 0xB0, 0x00};
 
-    char buffer[4] = {0xE4, 0xB7, 0x00, 0x00};
-    // C Block
-    for (int i = 0; i < 16; i++) {
-        buffer[2] = hexagram_c[2] + i;
-        printf("%s ", buffer);
+    // Real code starts here
+    int i = 0;
+    for (unsigned char counter = 0x80; counter < 0xC0; counter++) {
+        hexagrams[i][0] = 0xE4;
+        hexagrams[i][1] = 0xB7;
+        hexagrams[i][2] = counter;
+        hexagrams[i][3] = 0x00;
+        i++;
     }
-    printf("\n");
+}
 
-    // D Block
-    for (int i = 0; i < 16; i++) {
-        buffer[2] = hexagram_d[2] + i;
-        printf("%s ", buffer);
+void print_hexagrams() {
+    for (int i = 0; i < 64; i++) {
+        printf("%s ", hexagrams[i]);
+        if (i % 16 == 15) {
+            printf("\n");
+        }
     }
-    printf("\n");
-
-    // E Block
-    for (int i = 0; i < 16; i++) {
-        buffer[2] = hexagram_e[2] + i;
-        printf("%s ", buffer);
-    }
-    printf("\n");
-
-    // F Block
-    for (int i = 0; i < 16; i++) {
-        buffer[2] = hexagram_f[2] + i;
-        printf("%s ", buffer);
-    }
-    printf("\n");
-
-    // printf("%s %s %s %s\n", hexagram_c, hexagram_d, hexagram_e, hexagram_f);
 }
 
 int main(int argc, char** argv) {
@@ -227,6 +219,7 @@ int main(int argc, char** argv) {
         } else if (strcmp(argv[1], "--trigrams") == 0) {
             print_trigrams();
         } else if (strcmp(argv[1], "--hexagrams") == 0) {
+            load_hexagrams();
             print_hexagrams();
         } else if (strcmp(argv[1], "--print-all") == 0) {
             print_all_cards();
